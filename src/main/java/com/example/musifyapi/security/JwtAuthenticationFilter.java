@@ -42,7 +42,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
         }
         else{
-            throw new IllegalArgumentException("JWT token does not begin with Bearer token");
+            filterChain.doFilter(request, response);
+            return;
         }
 
         if(email != null && SecurityContextHolder.getContext().getAuthentication()==null){
